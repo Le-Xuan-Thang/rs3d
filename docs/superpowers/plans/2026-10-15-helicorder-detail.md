@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- All paths below are relative to the repository root `/home/thang/NCREP-RaspberryShake`; the app lives in `rs3d-app/`. Run `uv run pytest` from `rs3d-app/`.
+- All paths below are relative to the repository root; the app lives in `rs3d-app/`. Run `uv run pytest` from `rs3d-app/`.
 - Rows are 30 minutes, 48 per UTC day, aligned to UTC midnight. The left axis shows UTC hours, the right axis local hours.
 - No DataView code, logo or watermark; every user-facing string goes in `rs3d-app/src/rs3d/help/en.toml` under `[labels...]` and is read with `label("...")`.
 - Only the local archive is used (no network, no Shake). `m/s` needs an instrument response, as on the Data page.
