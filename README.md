@@ -6,7 +6,7 @@
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-475569">
 </p>
 
-# NCREP Raspberry Shake
+# RS3D: Raspberry Shake tools
 
 Tools and documentation for a Raspberry Shake 3D seismograph (station R77A7).
 

@@ -14,7 +14,7 @@
 
 ## Global Constraints
 
-- Run tests from `/home/thang/NCREP-RaspberryShake/rs3d-app` with `uv run pytest` (`python` is not on PATH). `addopts` excludes `device` and `e2e` tests.
+- Run tests from `rs3d-app` with `uv run pytest` (`python` is not on PATH). `addopts` excludes `device` and `e2e` tests.
 - One commit per task; stage files explicitly (never `git add -A`); do not touch `docs/Manual.odt` or `data/`.
 - Every commit message ends with these two lines exactly:
   `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`

@@ -1,7 +1,7 @@
 # RS3D App – Design
 
 - Date: 2026-10-12
-- Project: NCREP-RaspberryShake
+- Project: rs3d
 - Device: Raspberry Shake 3D `AM.R77A7.00` (EHZ, EHN, EHE · 100 Hz)
 - Status: approved, English-first
 

@@ -6,9 +6,9 @@
 
 **Architecture:** A UI-free `core/clock.py` holds the offset measurement, the diagnosis table and the two fix actions (they take any object with `run(cmd)`, so tests use a fake shell). `core/status.py` adds one quick `date -u` call and refines the existing `ntpq` clock check. The Status page gets a "Sync clock" button and a dialog in the style of the existing Set IP dialog. Every attempt is appended to `logs/clock-sync.log`.
 
-**Tech Stack:** Python 3.11+, paramiko (existing `Shell`), NiceGUI, pytest. Run everything from `/home/thang/NCREP-RaspberryShake/rs3d-app` with `uv run pytest ...` (`python` is not on PATH).
+**Tech Stack:** Python 3.11+, paramiko (existing `Shell`), NiceGUI, pytest. Run everything from `rs3d-app` with `uv run pytest ...` (`python` is not on PATH).
 
-**Spec:** `/home/thang/NCREP-RaspberryShake/docs/superpowers/specs/2026-10-15-rs3d-clock-sync-design.md`
+**Spec:** `docs/superpowers/specs/2026-10-15-rs3d-clock-sync-design.md`
 
 ## Global Constraints
 
@@ -262,7 +262,7 @@ def test_log_sync_failure_is_silent(tmp_path):
 
 - [ ] **Step 2: Run to verify failure**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest tests/core/test_clock.py -q`
+Run: `cd rs3d-app && uv run pytest tests/core/test_clock.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'rs3d.core.clock'`.
 
 - [ ] **Step 3: Implement**
@@ -425,13 +425,13 @@ def log_sync(path: Path, result: SyncResult, now: Callable[[], float] = time.tim
 
 - [ ] **Step 4: Run to verify pass**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest tests/core/test_clock.py -q`
+Run: `cd rs3d-app && uv run pytest tests/core/test_clock.py -q`
 Expected: 24 passed.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/thang/NCREP-RaspberryShake
+cd "$(git rev-parse --show-toplevel)"
 git add rs3d-app/src/rs3d/core/clock.py rs3d-app/tests/core/test_clock.py
 git commit -m "feat: Shake clock offset, diagnosis and fix actions
 
@@ -522,7 +522,7 @@ def test_failing_date_falls_back_to_the_ntpq_check():  # Review Focus 1
 
 - [ ] **Step 2: Run to verify failure**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest tests/core/test_status.py -q`
+Run: `cd rs3d-app && uv run pytest tests/core/test_status.py -q`
 Expected: failures such as `TypeError: run_checks() got an unexpected keyword argument 'now'`.
 
 - [ ] **Step 3: Implement**
@@ -570,13 +570,13 @@ Edit `src/rs3d/core/shell.py`: change the module docstring from `"""SSH/SFTP ses
 
 - [ ] **Step 4: Run to verify pass**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest tests/core -q`
+Run: `cd rs3d-app && uv run pytest tests/core -q`
 Expected: all pass (the existing status tests still pass with offset 0).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/thang/NCREP-RaspberryShake
+cd "$(git rev-parse --show-toplevel)"
 git add rs3d-app/src/rs3d/core/status.py rs3d-app/src/rs3d/core/shell.py rs3d-app/tests/core/test_status.py
 git commit -m "feat: Clock check compares the Shake with the laptop
 
@@ -618,7 +618,7 @@ def test_clock_sync_labels_exist():
 
 - [ ] **Step 2: Run to verify failure**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest tests/app/test_strings.py -q`
+Run: `cd rs3d-app && uv run pytest tests/app/test_strings.py -q`
 Expected: the two new tests fail.
 
 - [ ] **Step 3: Add the strings**
@@ -734,13 +734,13 @@ def sync_clock_dialog(state: AppState, device, after) -> None:
 
 - [ ] **Step 5: Run to verify pass**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest -q`
+Run: `cd rs3d-app && uv run pytest -q`
 Expected: all pass, including `tests/app/test_pages.py` (the Status page must still build).
 
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /home/thang/NCREP-RaspberryShake
+cd "$(git rev-parse --show-toplevel)"
 git add rs3d-app/src/rs3d/help/en.toml rs3d-app/src/rs3d/app/pages/status.py rs3d-app/tests/app/test_strings.py
 git commit -m "feat: Sync clock button and dialog on the Status page
 
@@ -755,7 +755,7 @@ Claude-Session: https://claude.ai/code/session_012fJyELnPLTTW41WNCQKDPC"
 **Files:**
 - Create: `tests/device/test_clock.py`
 - Modify: `src/rs3d/guide/en.md`
-- Modify: `../CHANGELOG.md` (repo root: `/home/thang/NCREP-RaspberryShake/CHANGELOG.md`)
+- Modify: `../CHANGELOG.md` (repo root: `CHANGELOG.md`)
 
 **Interfaces:** none (tests and text only).
 
@@ -806,7 +806,7 @@ def test_sync_now_recovers_a_wrong_clock(shell):
             set_from_laptop(shell)
 ```
 
-Run only the default suite to be sure nothing else changed: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest -q` (the device tests are deselected by default).
+Run only the default suite to be sure nothing else changed: `cd rs3d-app && uv run pytest -q` (the device tests are deselected by default).
 
 - [ ] **Step 2: Guide**
 
@@ -826,7 +826,7 @@ Changing the time can leave a small gap or overlap in the data. Data recorded wh
 
 - [ ] **Step 3: CHANGELOG**
 
-In `/home/thang/NCREP-RaspberryShake/CHANGELOG.md`, under `## Unreleased` → `### Added`, add these lines at the end of that list:
+In `CHANGELOG.md`, under `## Unreleased` → `### Added`, add these lines at the end of that list:
 
 ```markdown
 - Status → Clock now compares the Shake's time with the laptop's, and says which one looks wrong.
@@ -835,13 +835,13 @@ In `/home/thang/NCREP-RaspberryShake/CHANGELOG.md`, under `## Unreleased` → `#
 
 - [ ] **Step 4: Run the whole suite**
 
-Run: `cd /home/thang/NCREP-RaspberryShake/rs3d-app && uv run pytest -q`
+Run: `cd rs3d-app && uv run pytest -q`
 Expected: all pass (`test_guide_is_bundled` still passes).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/thang/NCREP-RaspberryShake
+cd "$(git rev-parse --show-toplevel)"
 git add rs3d-app/tests/device/test_clock.py rs3d-app/src/rs3d/guide/en.md CHANGELOG.md
 git commit -m "docs: guide, changelog and device test for the clock sync
 
